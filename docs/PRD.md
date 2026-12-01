@@ -39,7 +39,7 @@ This semester, Adrian and Sherry's project team is **building** the tool. From n
 
 | Role | Who | What they can do |
 | --- | --- | --- |
-| **Admin** | The club-owned Google account (used by the President and VP of Projects) | Link the club spreadsheet, add and remove users and set their roles, edit the default email template and deck link, see every PM's progress. |
+| **Admin** | The club-owned Google account (used by the President and VP of Projects) | Link the club spreadsheet, add and remove users and set their roles, edit the default email template, see every PM's progress. |
 | **Project manager (PM)** | About 8 next semester | Set up their own profile, extract leads from LinkedIn, pick email formats, review and draft emails, update each lead's status. |
 | **Viewer** (optional) | Project team members | See the pipeline; can be upgraded to PM. |
 
@@ -159,14 +159,14 @@ No cap on how many profiles a PM can add. The extension only reads the profile t
 
 | # | Feature | Priority |
 | --- | --- | --- |
-| M1 | **Each PM creates their own profile** on first sign-in: name, role ("project manager"), majors, phone (optional), email, LinkedIn URL. Used for the sign-off and signature. | P0 |
+| M1 | **Each PM creates their own profile** on first sign-in: name, role ("project manager"), majors, phone (optional), email, LinkedIn URL, and **their own deck** (M8). Used for the sign-off, signature and attachment. | P0 |
 | M2 | **Club default template** (edited by admins): the email in section 7. | P0 |
-| M3 | **Personal copy**: each PM can save their own version of the template (wording, deck link). If they don't, the club default is used. | P0 |
+| M3 | **Personal copy**: each PM can save their own version of the template wording. If they don't, the club default is used. | P0 |
 | M4 | **Fill-in fields**: `{first_name}`, `{company}`, `{company_line}`, and the sender fields `{my_name}`, `{my_role}`, `{my_majors}`, `{my_phone}`, `{my_email}`, `{my_linkedin}`. | P0 |
 | M5 | **Edit any single email**, both the **subject line** and the body, on the dashboard or in the side panel before drafting. Edits are saved for that lead only. | P0 |
 | M6 | **Company line** (optional, per company): one sentence about the company's mission, written once and used for every person at that company. If empty, a general sentence is used, so no customization is ever required. | P1 |
 | M7 | **Follow-up template**: one follow-up as a reply in the same thread after 7 days with no reply, created as a draft for the PM to send. | P1 |
-| M8 | **Deck**: admins set the club deck (a Google Drive file). PMs may set their own. Attached as a PDF to every draft. | P0 |
+| M8 | **Each PM uploads their own deck** on their profile page: upload a PDF (or pick one already in their Google Drive) through Google's free Drive picker. The file stays in the PM's own Drive, the profile stores its id, and the PM's Apps Script attaches it to every draft they create. They can replace it any time, and the profile shows the file name and when it was last changed. A PM with no deck gets a warning before drafting. | P0 |
 
 ### 5.5 Dashboard and tracking
 
@@ -186,7 +186,7 @@ No cap on how many profiles a PM can add. The extension only reads the profile t
 | --- | --- | --- |
 | A1 | **Link the club spreadsheet**: an admin pastes the Google Sheet link. The app shows the service account address to share the sheet with (as Editor), checks access, and creates the tabs it needs if they're missing. | P0 |
 | A2 | **Users**: add people by their berkeley.edu email and set Admin, PM or Viewer. Only listed users can sign in. | P0 |
-| A3 | Default template, deck, weekly goal (100), club project goal (4), follow-up delay. | P0 |
+| A3 | Default template, weekly goal (100), club project goal (4), follow-up delay. | P0 |
 | A4 | **Switch to a new sheet** for a new semester while keeping the old one readable for duplicate checks. | P1 |
 
 ---
@@ -214,7 +214,7 @@ The service account reads and writes only these tabs, which the app creates. Any
 | --- | --- | --- |
 | **Leads** | person | id, name, first name, position, company, LinkedIn URL, email, email source (format / manual), sourced by, added at, status, subject, body (if edited), template used, drafted at, sent at, replied at, bounced, follow-up status, notes |
 | **Companies** | company | name, domain, email format, format status, set by, bounce count, company line |
-| **Members** | user | email, name, role, majors, phone, LinkedIn, personal template, deck link, drafts connected |
+| **Members** | user | email, name, role, majors, phone, LinkedIn, personal template, deck file id and name, drafts connected |
 | **Templates** | template | id, owner (club or member), subject, body |
 | **Settings** | setting | key, value |
 
@@ -274,7 +274,7 @@ Based on Sherry's email to Clay. Fields in `{braces}` are filled in automaticall
 | Sign in | Google sign-in (name and email only) | Free |
 | Data | The club Google Sheet, via a Google Cloud service account (Sheets API) | Free |
 | Gmail drafts, sent, reply and bounce tracking | Apps Script in each PM's account | Free |
-| Deck | Google Drive | Free |
+| Decks | Each PM's own Google Drive, chosen with the Drive picker | Free |
 | Extension | Loaded unpacked from `extension/dist` | Free |
 
 ---
@@ -316,6 +316,7 @@ Suggested owners (PMs to adjust):
 - **One profile at a time**, no daily cap.
 - **No limit or warning** on how many people a PM emails at one company.
 - **Subject:** `UC Berkeley x {company}: data science project for social good`, editable per email.
+- **Decks belong to each PM's profile**: every PM uploads their own version; there's no club-wide deck.
 - **Admin is the club-owned Google account.** It owns the club sheet, the Google Cloud project (service account and sign-in), and the Vercel project, so the tool stays with the club after the builders graduate.
 
 ## 13. Open questions
@@ -325,4 +326,3 @@ Suggested owners (PMs to adjust):
 | D1 | Can non-PM team members send outreach? | No, only PMs and admins |
 | D4 | Two-word first names | Use the first word, PM can override |
 | D6 | Is the Apps Script required for every PM? | Yes, with Open in Gmail as a fallback |
-| D8 | Club deck link | Needs the admins' Drive file |
