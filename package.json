@@ -1,0 +1,15 @@
+{
+  "name": "datagood-sourcing",
+  "private": true,
+  "description": "Client sourcing for DataGood at UC Berkeley: a Chrome extension that adds people from LinkedIn profiles and a web app that fills in editable email templates. No AI, no paid services.",
+  "workspaces": [
+    "web",
+    "extension"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web && npm run build -w extension",
+    "typecheck": "npm run typecheck -w web && npm run typecheck -w extension",
+    "test": "npm test -w web"
+  }
+}

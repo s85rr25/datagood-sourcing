@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "DataGood Sourcing",
+  "version": "0.1.0",
+  "description": "Adds the LinkedIn profile you have open to DataGood's sourcing sheet, with an email address from the company's format.",
+  "permissions": ["sidePanel", "storage", "scripting", "tabs"],
+  "host_permissions": ["https://www.linkedin.com/*", "http://localhost:3000/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Open DataGood Sourcing" },
+  "icons": { "128": "icon128.png" }
+}
