@@ -4,12 +4,13 @@
 
 The tool is built and merged to `main` (see [README](../README.md) and [PRD](PRD.md)). Tonight's goal is to get it **running for real**, **test every part**, and **ship improvements as small pull requests**.
 
-**Everything is done by 7:00 PM.** Each person has about 1 to 2 hours of work. Do your part, open one PR, and you're finished.
+**Everything is done by 7:00 PM.** Each person has about 1 to 2 hours of work: do your part, open one PR, and make **one slide** about it for the presentation (section 5).
 
 | By | What |
 | --- | --- |
 | 2:00 PM | Everyone can run it locally. Adrian has started the real setup. |
 | 5:00 PM | Testing done. Each person's PR is open. The live site works. |
+| 6:30 PM | Everyone's slide is in the shared deck. |
 | 7:00 PM | PMs have reviewed and merged. Done. |
 
 ---
@@ -162,3 +163,28 @@ If you're going to fix it yourself, assign the issue to yourself so nobody else 
 | The sheet and data rules | `web/lib/sheet.ts`, `web/lib/store.ts` |
 | Gmail drafts and tracking | `apps-script/Code.gs` |
 | Tests | `web/lib/lib.test.ts` |
+
+---
+
+## 5. Presentation: one slide each
+
+The presentation shows the tool working, then each person's contribution. Add **one slide** to the shared deck by 6:30 PM (Sherry shares the link) and talk for about **1 minute**.
+
+Your slide answers:
+
+- **What I owned** (your assignment above)
+- **What I found** (e.g. "4 of 10 profiles read the wrong company")
+- **What I changed** (your PR link, one before / after screenshot or example)
+- **What's left** (issues you filed for next time)
+
+| Order | Who | Shows |
+| --- | --- | --- |
+| 1 | Sherry | What the tool is and why: 100 emails a week each, 4 projects. Live demo: LinkedIn profile → Add → Gmail draft. |
+| 2 | Adrian | The real setup: club sheet, live site, admin page. |
+| 3 | Paco, Sophia | The extension on real LinkedIn profiles: what it read right, what they fixed. |
+| 4 | Madhav | Names and email formats: tricky names and companies tested, fixes. |
+| 5 | Julina | Dashboard and design: before / after screenshots. |
+| 6 | Lochan | Gmail drafts and Sent / Replied / Bounced tracking. |
+| 7 | Adrian | What's next: follow-up emails, the club account, next semester's 8 PMs. |
+
+Keep a screenshot of your work as you go so the slide takes 10 minutes, not an hour.
