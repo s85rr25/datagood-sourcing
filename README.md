@@ -4,7 +4,7 @@ Client sourcing for [DataGood](https://datagood.studentorg.berkeley.edu/) at UC 
 
 **No AI and no paid services.** Emails are templates that fill in the person's name and company, and every email can be edited. It runs on free tiers only (Vercel Hobby, Google Cloud free APIs, Apps Script).
 
-See [docs/PRD.md](docs/PRD.md) for the full spec.
+See [docs/PRD.md](docs/PRD.md) for the full spec, and [docs/TEAM_TASKS.md](docs/TEAM_TASKS.md) for who is doing what next.
 
 ## How it fits together
 
