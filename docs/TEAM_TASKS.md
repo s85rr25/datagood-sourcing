@@ -27,7 +27,7 @@ Suggested checkpoints (PMs, adjust to the deliverable time):
    npm run dev
    ```
 
-4. Open http://localhost:3000, sign in as `datagood@berkeley.edu` (the admin in test mode), press **Connect** on the Admin page with any link, add your own email as a PM, then sign out and sign in as yourself.
+4. Open http://localhost:3000. Test mode has no passwords and never contacts Google, so you **don't need access to the datagood@berkeley.edu inbox**: just type it in the sign-in box to act as the admin. Press **Connect** on the Admin page with any link (it's ignored), add your own email as a PM, then sign out and sign in by typing your own email.
 5. Load the extension: `npm run build -w extension`, go to `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, pick `extension/dist`. In the side panel's **Settings**, use `http://localhost:3000` and the key from your **Profile** page.
 6. Check `npm test` passes before you change anything.
 
@@ -39,7 +39,11 @@ If any step here fails or is confusing, that is a bug. File it (section 3).
 
 ### Lochan: real setup (owner of "it works for real")
 
-Follow the README's **Set up for the club** section with the club account (datagood@berkeley.edu). Get the login from the president or VP of Projects.
+Follow the README's **Set up for the club** section. **For now, use a PM's own Berkeley Google account instead of datagood@berkeley.edu**, since the team doesn't have the club login yet:
+
+- Create the Google Cloud project, the service account and the club sheet in that PM's account.
+- In Vercel, set `ADMIN_EMAILS` to that PM's Berkeley email (comma-separate to add the other PM). They become the admins.
+- Later, when the club account is available: add `datagood@berkeley.edu` to `ADMIN_EMAILS`, share the sheet with it (or connect a sheet it owns), and move the Cloud project's ownership to it. Nothing in the code changes.
 
 - [ ] Google Cloud project: enable Sheets, Drive and Picker APIs.
 - [ ] OAuth consent screen. Try **Internal** first; note whether Berkeley allows it.
@@ -53,7 +57,7 @@ Follow the README's **Set up for the club** section with the club account (datag
 
 ### Paco and Sophia: Chrome extension on real LinkedIn profiles
 
-Use the live site once Lochan posts it, or local mode until then.
+Use the live site once Lochan posts it, or local mode until then. The extension reads real LinkedIn profiles in both: local mode only changes where the results are saved.
 
 - [ ] Each of you open at least **15 real profiles** and press **Add** (use test companies or people you're happy to have in the sheet). Cover each of these shapes:
   - one current job ("Head of Data" / "Clay · Full-time")
