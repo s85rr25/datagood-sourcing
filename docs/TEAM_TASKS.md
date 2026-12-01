@@ -8,7 +8,7 @@ Suggested checkpoints (PMs, adjust to the deliverable time):
 
 | By | What |
 | --- | --- |
-| 6:00 PM | Everyone can run it locally. Lochan has the real setup started. |
+| 6:00 PM | Everyone can run it locally. Adrian has the real setup started. |
 | 8:00 PM | Testing done, issues filed on GitHub. The live site works for at least one PM. |
 | 10:00 PM | Improvement PRs open and reviewed. PMs merge. |
 
@@ -37,12 +37,12 @@ If any step here fails or is confusing, that is a bug. File it (section 3).
 
 ## 1. Assignments
 
-### Lochan: real setup (owner of "it works for real")
+### Adrian: real setup (first, so everyone else can use the live site)
 
-Follow the README's **Set up for the club** section. **For now, use a PM's own Berkeley Google account instead of datagood@berkeley.edu**, since the team doesn't have the club login yet:
+Follow the README's **Set up for the club** section. **For now, use your own Berkeley Google account instead of datagood@berkeley.edu**, since the team doesn't have the club login yet:
 
-- Create the Google Cloud project, the service account and the club sheet in that PM's account.
-- In Vercel, set `ADMIN_EMAILS` to that PM's Berkeley email (comma-separate to add the other PM). They become the admins.
+- Create the Google Cloud project, the service account and the club sheet in your account.
+- In Vercel, set `ADMIN_EMAILS` to your Berkeley email and Sherry's, comma-separated. You both become admins.
 - Later, when the club account is available: add `datagood@berkeley.edu` to `ADMIN_EMAILS`, share the sheet with it (or connect a sheet it owns), and move the Cloud project's ownership to it. Nothing in the code changes.
 
 - [ ] Google Cloud project: enable Sheets, Drive and Picker APIs.
@@ -55,9 +55,20 @@ Follow the README's **Set up for the club** section. **For now, use a PM's own B
 - [ ] Post the live URL in the team chat.
 - [ ] **Deliverable:** a PR that fixes anything in the README that was wrong or unclear while you did this.
 
+### Lochan: Gmail script and follow-up emails
+
+- [ ] Once the live site is up: fill in your profile, add a deck, make your key, and install the Gmail script from your Profile page.
+- [ ] Add 3 people (one with a real address you control, e.g. a second Berkeley account), press **Create Gmail drafts**, and check within 5 minutes:
+  - the draft is in Gmail with the right subject, formatting, the DataGood link, the LinkedIn link, and the deck attached as a PDF
+  - after you send it, the lead turns **Sent**; after a reply, **Replied**
+  - an address that doesn't exist turns **Bounced**, and the company shows a bounce
+- [ ] Fix what breaks in `apps-script/Code.gs` and `web/app/api/gmail/`.
+- [ ] Then build **follow-up emails** (PRD M7, not built yet): after 7 days with no reply, a follow-up from a template appears on **my leads**; the PM edits and approves it; the script saves it as a reply draft in the same thread. ib-recruiting's `createReplyDraft_` in its `apps-script/Code.gs` shows how.
+- [ ] **Deliverable:** a PR with Gmail fixes, and a PR (or draft PR) for follow-ups.
+
 ### Paco and Sophia: Chrome extension on real LinkedIn profiles
 
-Use the live site once Lochan posts it, or local mode until then. The extension reads real LinkedIn profiles in both: local mode only changes where the results are saved.
+Use the live site once Adrian posts it, or local mode until then. The extension reads real LinkedIn profiles in both: local mode only changes where the results are saved.
 
 - [ ] Each of you open at least **15 real profiles** and press **Add** (use test companies or people you're happy to have in the sheet). Cover each of these shapes:
   - one current job ("Head of Data" / "Clay · Full-time")
@@ -87,16 +98,11 @@ Go through every page as a PM, then as an admin: **my leads**, **team**, **compa
 - [ ] Ideas if time allows: sort and filter on the team pipeline, a "copy email" button, an empty state with a short how-to for first-time PMs, a bulk status change.
 - [ ] **Deliverable:** a PR with UI fixes, before and after screenshots in the PR description.
 
-### Adrian and Sherry: Gmail end to end, review, merge
+### Sherry and Adrian (after setup): review and merge
 
-- [ ] On the live site: fill in your profile, add your deck, make your key, and install the Gmail script from your Profile page.
-- [ ] Add 3 people (one with a real address you control, e.g. a second Berkeley account), press **Create Gmail drafts**, and check within 5 minutes:
-  - the draft is in Gmail with the right subject, formatting, the DataGood link, the LinkedIn link, and the deck attached as a PDF
-  - after you send it, the lead turns **Sent**; after a reply, **Replied**
-  - an address that doesn't exist turns **Bounced**, and the company shows a bounce
-- [ ] Check **team** shows the right numbers.
+- [ ] Add everyone as a collaborator on the GitHub repo.
+- [ ] On the live site, run the whole flow yourselves once: profile, deck, extension, add 5 people, drafts in Gmail. Check **team** shows the right numbers.
 - [ ] Review and merge everyone's PRs (section 2). Decide what's in tonight's deliverable.
-- [ ] Not built yet, pick it up if time allows: **follow-up emails** (PRD M7), as a reply draft in the same thread after 7 days with no reply.
 
 ---
 
