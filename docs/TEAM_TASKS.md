@@ -4,13 +4,13 @@
 
 The tool is built and merged to `main` (see [README](../README.md) and [PRD](PRD.md)). Tonight's goal is to get it **running for real**, **test every part**, and **ship improvements as small pull requests**.
 
-Suggested checkpoints (PMs, adjust to the deliverable time):
+**Everything is done by 7:00 PM.** Each person has about 1 to 2 hours of work. Do your part, open one PR, and you're finished.
 
 | By | What |
 | --- | --- |
-| 6:00 PM | Everyone can run it locally. Adrian has the real setup started. |
-| 8:00 PM | Testing done, issues filed on GitHub. The live site works for at least one PM. |
-| 10:00 PM | Improvement PRs open and reviewed. PMs merge. |
+| 2:00 PM | Everyone can run it locally. Adrian has started the real setup. |
+| 5:00 PM | Testing done. Each person's PR is open. The live site works. |
+| 7:00 PM | PMs have reviewed and merged. Done. |
 
 ---
 
@@ -63,14 +63,13 @@ Follow the README's **Set up for the club** section. **For now, use your own Ber
   - after you send it, the lead turns **Sent**; after a reply, **Replied**
   - an address that doesn't exist turns **Bounced**, and the company shows a bounce
 - [ ] Fix what breaks in `apps-script/Code.gs` and `web/app/api/gmail/`.
-- [ ] Then build **follow-up emails** (PRD M7, not built yet): after 7 days with no reply, a follow-up from a template appears on **my leads**; the PM edits and approves it; the script saves it as a reply draft in the same thread. ib-recruiting's `createReplyDraft_` in its `apps-script/Code.gs` shows how.
-- [ ] **Deliverable:** a PR with Gmail fixes, and a PR (or draft PR) for follow-ups.
+- [ ] **Deliverable:** one PR with Gmail fixes, or a GitHub issue per problem if the fix is bigger. Follow-up emails (PRD M7) wait until after tonight.
 
-### Paco and Sophia: Chrome extension on real LinkedIn profiles
+### Paco and Sophia: Chrome extension on real LinkedIn profiles (split the shapes below)
 
 Use the live site once Adrian posts it, or local mode until then. The extension reads real LinkedIn profiles in both: local mode only changes where the results are saved.
 
-- [ ] Each of you open at least **15 real profiles** and press **Add** (use test companies or people you're happy to have in the sheet). Cover each of these shapes:
+- [ ] Each of you open **5 real profiles** and press **Add** (use test companies or people you're happy to have in the sheet). Between you, cover each of these shapes:
   - one current job ("Head of Data" / "Clay · Full-time")
   - several roles at the same company (grouped under one company name)
   - no Experience section, headline only ("Founder @ Bright Futures")
@@ -78,14 +77,13 @@ Use the live site once Adrian posts it, or local mode until then. The extension 
   - someone already added (should be blocked) and someone with the same name (should warn)
 - [ ] For each one, note in a shared sheet: profile URL, what the panel read (name / position / company), what was wrong.
 - [ ] Wrong position or company → fix the rules in `web/lib/parse.ts` (`firstExperience`, `fromHeadline`) or the page reading in `extension/src/extract.ts`. **Add a test** in `web/lib/lib.test.ts` with the lines that broke it.
-- [ ] **Deliverable:** at least one PR each with parsing fixes and their tests.
+- [ ] **Deliverable:** one PR each with parsing fixes and their tests. If nothing was wrong, post your notes in the team chat instead.
 
 ### Madhav: names, email formats and validation
 
-- [ ] Collect **30+ real name examples** from LinkedIn that look tricky (two first names, two last names, initials, non-English names, credentials) and check what `splitName` gives for each.
-- [ ] For 10 real companies, look up their actual email format and check the picker generates the right address.
+- [ ] Collect **10 real name examples** from LinkedIn that look tricky (two first names, two last names, initials, non-English names, credentials) and check what `splitName` gives for each.
+- [ ] For 5 real companies, look up their actual email format and check the picker generates the right address.
 - [ ] Check the warnings: bad domains, uppercase, double dots, missing last names.
-- [ ] Ideas if time allows: a setting to drop hyphens per company; a better guess for "Mary Ann" style first names; suggest the most common formats first.
 - [ ] **Deliverable:** a PR with new test cases in `web/lib/lib.test.ts` and any fixes in `web/lib/names.ts` / `web/lib/emailFormat.ts`.
 
 ### Julina: dashboard pages and design
@@ -95,14 +93,12 @@ Go through every page as a PM, then as an admin: **my leads**, **team**, **compa
 - [ ] Check every button does what its label says, every error message makes sense, and nothing breaks on a phone-width window.
 - [ ] Check it matches the [DataGood site](https://datagood.studentorg.berkeley.edu/): colors, fonts, lowercase "headings.", tone.
 - [ ] Edit an email and its subject, undo edits, change a status, remove a lead, add someone by hand.
-- [ ] Ideas if time allows: sort and filter on the team pipeline, a "copy email" button, an empty state with a short how-to for first-time PMs, a bulk status change.
-- [ ] **Deliverable:** a PR with UI fixes, before and after screenshots in the PR description.
+- [ ] **Deliverable:** one PR with the fixes you find most important, before and after screenshots in the PR description. List the rest as GitHub issues.
 
 ### Sherry and Adrian (after setup): review and merge
 
-- [ ] Add everyone as a collaborator on the GitHub repo.
-- [ ] On the live site, run the whole flow yourselves once: profile, deck, extension, add 5 people, drafts in Gmail. Check **team** shows the right numbers.
-- [ ] Review and merge everyone's PRs (section 2). Decide what's in tonight's deliverable.
+- [ ] Sherry: add everyone as a collaborator on the GitHub repo first thing.
+- [ ] Review and merge PRs as they come in (section 2), all merged by 7:00 PM. Anything not ready by then waits for next time.
 
 ---
 
