@@ -4,13 +4,13 @@
 
 The tool is built and merged to `main` (see [README](../README.md) and [PRD](PRD.md)). Tonight's goal is to get it **running for real**, **test every part**, and **ship improvements as small pull requests**.
 
-**Everything is done by 7:00 PM.** Each person has about 1 to 2 hours of work: do your part, open one PR, and make **one slide** about it for the presentation (section 5).
+**Everything is done by 7:00 PM.** Each person has about 1 to 2 hours of work: do your part, open one PR, and be ready to **demo it live** in the presentation (section 5).
 
 | By | What |
 | --- | --- |
 | 2:00 PM | Everyone can run it locally. Adrian has started the real setup. |
 | 5:00 PM | Testing done. Each person's PR is open. The live site works. |
-| 6:30 PM | Everyone's slide is in the shared deck. |
+| 6:30 PM | Everyone has done one practice run of their demo on the live site. |
 | 7:00 PM | PMs have reviewed and merged. Done. |
 
 ---
@@ -166,25 +166,25 @@ If you're going to fix it yourself, assign the issue to yourself so nobody else 
 
 ---
 
-## 5. Presentation: one slide each
+## 5. Presentation: live demo, no slides
 
-The presentation shows the tool working, then each person's contribution. Add **one slide** to the shared deck by 6:30 PM (Sherry shares the link) and talk for about **1 minute**.
+The whole presentation is the tool running live. Each person demos **their own part** for about **1 minute**, then says in one sentence what they found, what they changed, and their PR number. No deck.
 
-Your slide answers:
-
-- **What I owned** (your assignment above)
-- **What I found** (e.g. "4 of 10 profiles read the wrong company")
-- **What I changed** (your PR link, one before / after screenshot or example)
-- **What's left** (issues you filed for next time)
-
-| Order | Who | Shows |
+| Order | Who | Demos live |
 | --- | --- | --- |
-| 1 | Sherry | What the tool is and why: 100 emails a week each, 4 projects. Live demo: LinkedIn profile → Add → Gmail draft. |
-| 2 | Adrian | The real setup: club sheet, live site, admin page. |
-| 3 | Paco, Sophia | The extension on real LinkedIn profiles: what it read right, what they fixed. |
-| 4 | Madhav | Names and email formats: tricky names and companies tested, fixes. |
-| 5 | Julina | Dashboard and design: before / after screenshots. |
-| 6 | Lochan | Gmail drafts and Sent / Replied / Bounced tracking. |
-| 7 | Adrian | What's next: follow-up emails, the club account, next semester's 8 PMs. |
+| 1 | Sherry | What it's for (100 emails a week each, 4 projects), then the full flow: open a LinkedIn profile → **Add** in the side panel → the lead on **my leads** with the email filled in. |
+| 2 | Adrian | The **admin** page: the connected club sheet, members, goals. Open the Google Sheet and show the lead Sherry just added. |
+| 3 | Paco | A profile with several roles at one company, read correctly. |
+| 4 | Sophia | A headline-only profile, a name with an accent or pronouns, and the duplicate warning when re-adding someone. |
+| 5 | Madhav | Adding a new company: type the domain, pick the format from the examples, and the address appears. Show a warning on a bad domain. |
+| 6 | Julina | Edit an email and its subject, change a status, and the **team** page with everyone's progress. |
+| 7 | Lochan | **Create Gmail drafts**, then the draft in Gmail with the deck attached. Send it to his own second address and show the lead turn **Sent**. |
+| 8 | Adrian | What's next: follow-up emails, moving to the club account, next semester's PMs. |
 
-Keep a screenshot of your work as you go so the slide takes 10 minutes, not an hour.
+**To make sure the demo works:**
+
+- [ ] Adrian: the live site is up by 5:00 PM, and every presenter can sign in. Presenters add their own leads, so each can show their own part.
+- [ ] Each presenter: pick your LinkedIn profiles ahead of time and keep the tabs open. Use real people you're fine showing on screen.
+- [ ] Each presenter: run your demo once on the live site by 6:30 PM. If something breaks, tell the PMs in the team chat right away.
+- [ ] Lochan: install the Gmail script before 6:30 PM and keep one draft ready, since drafts take up to 5 minutes to appear.
+- [ ] Backup: one laptop with the extension loaded and test mode running locally (section 0), in case the live site or Wi-Fi fails. One laptop shares the screen; presenters take turns at it or share their own screen.
