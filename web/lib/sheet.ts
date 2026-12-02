@@ -5,13 +5,14 @@
 // property), so switching sheets needs no redeploy and no other database. SHEET_ID in the
 // environment is used only if no sheet has been connected yet.
 import { GoogleAuth } from "google-auth-library";
+import { DEMO } from "./demo.ts";
 import * as local from "./localSheet.ts";
 
 /**
  * Local mode, for trying the tool on a laptop with no Google setup: no service account in the
  * environment and not in production. Data goes to web/data/sheet.json instead of a Google Sheet.
  */
-export const LOCAL = !process.env.GOOGLE_SERVICE_ACCOUNT_JSON && !process.env.GOOGLE_SERVICE_ACCOUNT_FILE && process.env.NODE_ENV !== "production";
+export const LOCAL = DEMO || (!process.env.GOOGLE_SERVICE_ACCOUNT_JSON && !process.env.GOOGLE_SERVICE_ACCOUNT_FILE && process.env.NODE_ENV !== "production");
 
 const SCOPES = ["https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/drive"];
 const ACTIVE_PROP = "datagoodSourcingActive";
@@ -297,6 +298,7 @@ export async function deleteRow<T extends TabName>(tab: T, keyColumn: (typeof TA
 }
 
 export async function sheetInfo(): Promise<{ id: string; title: string; url: string } | null> {
+  if (DEMO) return { id: "local", title: "Sample sheet (demo, kept in this browser)", url: "#" };
   if (LOCAL) return local.activeSheetId() ? { id: "local", title: "Local test sheet (web/data/sheet.json)", url: "#" } : null;
   const id = await activeSheetId();
   if (!id) return null;
