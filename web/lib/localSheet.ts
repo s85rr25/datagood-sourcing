@@ -2,17 +2,24 @@
 // (web/data/sheet.json, gitignored). Only used on a laptop without Google credentials.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { DEMO, DEMO_STORAGE_KEY } from "./demo.ts";
 import { TABS } from "./sheet.ts";
 
 type Data = { connected: boolean; tabs: Record<string, string[][]> };
 const FILE = join(process.cwd(), "data", "sheet.json");
 
 function load(): Data {
+  if (DEMO) {
+    if (typeof localStorage === "undefined") return { connected: true, tabs: {} };
+    const raw = localStorage.getItem(DEMO_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as Data) : { connected: false, tabs: {} };
+  }
   if (!existsSync(FILE)) return { connected: false, tabs: {} };
   return JSON.parse(readFileSync(FILE, "utf8")) as Data;
 }
 
 function save(d: Data) {
+  if (DEMO) return localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(d));
   mkdirSync(dirname(FILE), { recursive: true });
   writeFileSync(FILE, JSON.stringify(d, null, 1));
 }

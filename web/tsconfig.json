@@ -26,6 +26,9 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@demo-router": [
+        "./demo/off.ts"
       ]
     }
   },
@@ -37,6 +40,9 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "demo/router.ts",
+    "demo/seed.ts",
+    "out"
   ]
 }

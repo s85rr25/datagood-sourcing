@@ -3,6 +3,7 @@
 // - the extension and each PM's Gmail script: that PM's personal key in the x-api-token header.
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { OAuth2Client } from "google-auth-library";
+import { DEMO, DEMO_EMAIL } from "./demo.ts";
 import { getMember, memberByKey, roleOf, type Member, type Role } from "./store.ts";
 
 export const SESSION_COOKIE = "dg_session";
@@ -77,6 +78,10 @@ export class AuthError extends Error {
 
 /** The caller, from the API key header or the session cookie. Throws AuthError if neither works. */
 export async function currentUser(req: Request, opts: { role?: Role[] } = {}): Promise<User> {
+  if (DEMO) {
+    const u = await userFor(DEMO_EMAIL);
+    if (u) return u;
+  }
   let user: User | null = null;
   const key = req.headers.get("x-api-token");
   if (key) {
